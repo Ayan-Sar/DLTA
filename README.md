@@ -2,8 +2,6 @@
 
 **Discrete Light-Transport Automata for 3D Scene Reconstruction and Novel View Synthesis**
 
-*ECCV 2026*
-
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -207,19 +205,6 @@ dlta/
 | λ_smooth | 0.005 | Low |
 | Rays per batch | 4,096 | — |
 | Training iterations | 100,000 | — |
-
----
-
-## Citation
-
-```bibtex
-@inproceedings{dlta2026eccv,
-  title={Discrete Light-Transport Automata for 3D Scene Reconstruction and Novel View Synthesis},
-  author={DLTA Authors},
-  booktitle={European Conference on Computer Vision (ECCV)},
-  year={2026}
-}
-```
 
 ---
 
