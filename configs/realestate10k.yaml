@@ -1,0 +1,58 @@
+# DLTA Configuration — RealEstate10K Dataset
+# Casual YouTube videos, 256x256 resolution (generalization testing)
+
+dataset:
+  name: realestate10k
+  root_dir: data/realestate10k
+  split: train
+  image_size: [256, 256]
+  num_views_range: [5, 10]
+  train_scenes: 67448
+  test_scenes: 500
+  downscale_factor: 1
+
+model:
+  num_cells: 32768
+  state_dim: 32
+  geo_dim: 12
+  mat_dim: 12
+  rad_dim: 8
+  scattering_steps: 8
+  scattering_mlp:
+    hidden_dim: 64
+    num_layers: 2
+    activation: leaky_relu
+  emission_mlp:
+    hidden_dim: 128
+    num_layers: 3
+    activation: sigmoid
+  attention_mlp:
+    hidden_dim: 32
+    num_layers: 1
+
+training:
+  num_iterations: 100000
+  rays_per_batch: 4096
+  optimizer:
+    type: adamw
+    lr: 5.0e-4
+    betas: [0.9, 0.999]
+    weight_decay: 1.0e-5
+  scheduler:
+    type: cosine
+    min_lr: 5.0e-5
+    warmup_iters: 1000
+  loss:
+    lambda_ssim: 0.2
+    lambda_sparse: 0.01
+    lambda_smooth: 0.005
+  mixed_precision: true
+  gradient_checkpointing: true
+  log_interval: 100
+  save_interval: 10000
+  eval_interval: 5000
+
+evaluation:
+  metrics:
+    images: [psnr, ssim, lpips]
+  num_points: 50000

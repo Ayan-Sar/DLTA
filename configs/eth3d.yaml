@@ -1,0 +1,60 @@
+# DLTA Configuration — ETH3D Dataset
+# High-resolution DSLR captures, 1512x1008 resolution
+
+dataset:
+  name: eth3d
+  root_dir: data/eth3d
+  split: train
+  image_size: [1008, 1512]
+  num_views_range: [50, 100]
+  train_scenes: 5
+  test_scenes: 8
+  downscale_factor: 4  # Original 6048x4032 -> 1512x1008
+
+model:
+  num_cells: 65536
+  state_dim: 32
+  geo_dim: 12
+  mat_dim: 12
+  rad_dim: 8
+  scattering_steps: 8
+  scattering_mlp:
+    hidden_dim: 64
+    num_layers: 2
+    activation: leaky_relu
+  emission_mlp:
+    hidden_dim: 128
+    num_layers: 3
+    activation: sigmoid
+  attention_mlp:
+    hidden_dim: 32
+    num_layers: 1
+
+training:
+  num_iterations: 100000
+  rays_per_batch: 4096
+  optimizer:
+    type: adamw
+    lr: 5.0e-4
+    betas: [0.9, 0.999]
+    weight_decay: 1.0e-5
+  scheduler:
+    type: cosine
+    min_lr: 5.0e-5
+    warmup_iters: 1000
+  loss:
+    lambda_ssim: 0.2
+    lambda_sparse: 0.01
+    lambda_smooth: 0.005
+  mixed_precision: true
+  gradient_checkpointing: true
+  log_interval: 100
+  save_interval: 10000
+  eval_interval: 5000
+
+evaluation:
+  metrics:
+    geometry: [chamfer, f_score]
+    images: [psnr, ssim, lpips]
+  f_score_threshold: 0.02  # 2cm (coarser due to scale)
+  num_points: 150000

@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "dlta"
+version = "1.0.0"
+description = "Discrete Light-Transport Automata for 3D Scene Reconstruction and Novel View Synthesis (ECCV 2026)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "DLTA Authors"}
+]
+keywords = [
+    "3d-reconstruction",
+    "novel-view-synthesis",
+    "cellular-automata",
+    "differentiable-rendering",
+    "discrete-light-transport",
+    "multi-view-stereo",
+    "neural-rendering",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "opencv-python>=4.7.0",
+    "Pillow>=9.4.0",
+    "lpips>=0.1.4",
+    "tensorboard>=2.12.0",
+    "tqdm>=4.65.0",
+    "PyYAML>=6.0",
+    "einops>=0.6.0",
+    "plyfile>=0.9",
+    "trimesh>=3.21.0",
+    "scikit-learn>=1.2.0",
+    "matplotlib>=3.7.0",
+    "open3d>=0.17.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "isort>=5.12",
+    "flake8>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dlta-eccv2026/dlta"
+Repository = "https://github.com/dlta-eccv2026/dlta"
+Documentation = "https://github.com/dlta-eccv2026/dlta#readme"
+
+[tool.setuptools.packages.find]
+include = ["dlta*"]
+
+[tool.black]
+line-length = 100
+
+[tool.isort]
+profile = "black"
+line_length = 100

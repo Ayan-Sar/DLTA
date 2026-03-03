@@ -1,0 +1,60 @@
+# DLTA Configuration — BlendedMVS Dataset
+# Diverse synthetic+real scenes, 768x576 resolution
+
+dataset:
+  name: blendedmvs
+  root_dir: data/blendedmvs
+  split: train
+  image_size: [576, 768]
+  num_views_range: [40, 100]
+  train_scenes: 96
+  test_scenes: 17
+  downscale_factor: 1
+
+model:
+  num_cells: 32768
+  state_dim: 32
+  geo_dim: 12
+  mat_dim: 12
+  rad_dim: 8
+  scattering_steps: 8
+  scattering_mlp:
+    hidden_dim: 64
+    num_layers: 2
+    activation: leaky_relu
+  emission_mlp:
+    hidden_dim: 128
+    num_layers: 3
+    activation: sigmoid
+  attention_mlp:
+    hidden_dim: 32
+    num_layers: 1
+
+training:
+  num_iterations: 100000
+  rays_per_batch: 4096
+  optimizer:
+    type: adamw
+    lr: 5.0e-4
+    betas: [0.9, 0.999]
+    weight_decay: 1.0e-5
+  scheduler:
+    type: cosine
+    min_lr: 5.0e-5
+    warmup_iters: 1000
+  loss:
+    lambda_ssim: 0.2
+    lambda_sparse: 0.01
+    lambda_smooth: 0.005
+  mixed_precision: true
+  gradient_checkpointing: true
+  log_interval: 100
+  save_interval: 10000
+  eval_interval: 5000
+
+evaluation:
+  metrics:
+    geometry: [chamfer, accuracy, completeness]
+    images: [psnr, ssim, lpips, ms_ssim]
+  f_score_threshold: 0.01
+  num_points: 100000
